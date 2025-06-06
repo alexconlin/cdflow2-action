@@ -32,6 +32,9 @@ inputs:
     description: The GitHub token used to create an authenticated client
     default: ${{ github.token }}
     required: false
+  workingDirectory:
+    description: 'directory in which to run cdflow2 (defaults to project root)'
+    required: false
 runs:
   using: 'node20'
   main: 'dist/index.js'
