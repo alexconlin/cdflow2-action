@@ -31,6 +31,9 @@ inputs:
   githubToken:
     description: 'github authentication token to use when downloading cdflow (increases rate limit)'
     required: false
+  workingDirectory:
+    description: 'directory in which to run cdflow2 (defaults to project root)'
+    required: false
 runs:
   using: 'node16'
   main: 'dist/index.js'

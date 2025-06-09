@@ -146,6 +146,7 @@ if (cdflowCommand !== "") {
     debug(`cdflow command: ${JSON.stringify(args)}`)
 
     await exec("cdflow2", args, {
-        env: cdflowEnvironment
+        env: cdflowEnvironment,
+        cwd: getInput("workingDirectory")
     })
 }
