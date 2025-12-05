@@ -112,6 +112,10 @@ if (cdflowCommand !== "") {
         }
     }
 
+    for (const [name, value] of Object.entries(cdflowEnvironment)) {
+        console.log("DEBUG ENV - " + name + ": " + value.replace(/./g, "*"))
+    }
+
     const args: string[] = []
 
     const component = getInput("component", { required: false })
