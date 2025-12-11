@@ -8426,6 +8426,11 @@ if (cdflowCommand !== "") {
     if ((cdflowCommand === "deploy" || cdflowCommand === "destroy") && (0,_actions_core__WEBPACK_IMPORTED_MODULE_2__.getBooleanInput)("planOnly")) {
         args.push("--plan-only");
     }
+    if (cdflowCommand === "release" || cdflowCommand === "deploy" || cdflowCommand === "shell" || cdflowCommand === "destroy") {
+        if ((0,_actions_core__WEBPACK_IMPORTED_MODULE_2__.getInput)("terraformLogLevel")) {
+            args.push("--terraform-log-level", (0,_actions_core__WEBPACK_IMPORTED_MODULE_2__.getInput)("terraformLogLevel"));
+        }
+    }
     if (cdflowCommand === "deploy" || cdflowCommand === "destroy" || cdflowCommand === "shell") {
         args.push((0,_actions_core__WEBPACK_IMPORTED_MODULE_2__.getInput)("environment"));
     }

@@ -34,6 +34,9 @@ inputs:
   workingDirectory:
     description: 'directory in which to run cdflow2 (defaults to project root)'
     required: false
+  terraformLogLevel:
+    description: 'terraform log level (TF_LOG); useful for debugging'
+    required: false
 runs:
   using: 'node16'
   main: 'dist/index.js'

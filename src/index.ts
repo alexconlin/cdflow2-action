@@ -129,6 +129,12 @@ if (cdflowCommand !== "") {
         args.push("--plan-only")
     }
 
+    if (cdflowCommand === "release" || cdflowCommand === "deploy" || cdflowCommand === "shell" || cdflowCommand === "destroy") {
+        if (getInput("terraformLogLevel")) {
+            args.push("--terraform-log-level", getInput("terraformLogLevel"))
+        }
+    }
+
     if (cdflowCommand === "deploy" || cdflowCommand === "destroy" || cdflowCommand === "shell") {
         args.push(getInput("environment"))
     }
